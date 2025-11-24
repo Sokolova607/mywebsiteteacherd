@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Елена Соколова | Репетитор немецкого языка 🇩🇪</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      /* УБРАНО overflow: hidden — теперь можно скроллить! */
+      min-height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+    }
+
+    #canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      padding-top: 2rem;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .hero:hover {
+      transform: translateY(-5px);
+    }
+
+    .hero-photo {
+      flex-shrink: 0;
+      width: 300px;
+      height: 400px;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      border: 3px solid white;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      margin-bottom: 0.5rem;
+      background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee, #c2e9fb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: hue 8s infinite linear;
+    }
+
+    @keyframes hue {
+      from { filter: hue-rotate(0deg); }
+      to { filter: hue-rotate(360deg); }
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .tagline {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #ffcc00;
+      margin: 1rem 0;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    section {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #ffcc00;
+    }
+
+    p, ul {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #00ff9d;
+      margin: 1rem 0;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.8rem 2rem;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .contact-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 75, 43, 0.6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    /* Адаптация под мобильные */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-photo {
+        width: 100%;
+        height: 300px;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Елена Соколова</h1>
+      <p class="subtitle">Репетитор немецкого языка с 20-летним стажем 🇩🇪 | Практика в Германии | Индивидуальный подход</p>
+      <div class="tagline">✨ Учим с удовольствием — даже если вы начинаете с нуля!</div>
+    </div>
+    <!-- ⬇️ ЗАМЕНИ "photo.jpg" НА ИМЯ СВОЕГО ФОТОФАЙЛА -->
+    <div class="hero-photo">
+      <img src="photo.jpg" alt="Елена Соколова — репетитор немецкого языка" />
+    </div>
+  </div>
+
+  <section>
+    <h2>Почему именно я?</h2>
+    <p>
+      Я — Елена Соколова, преподаю немецкий уже <strong>20 лет</strong> и многократно ездила на языковую практику в Германию. 
+      Моя методика сочетает проверенные временем техники с современными технологиями: интерактивные платформы, игры, видео, приложения.
+    </p>
+    <p>
+      ✅ Работаю с детьми от 5 лет — весело, играя, без стресса<br>
+      ✅ Подготовка взрослых к экзаменам, переезду, работе или путешествиям<br>
+      ✅ Индивидуальные занятия — под ваш уровень, цели и расписание<br>
+      ✅ Гибкие цены — от 1000₽ за урок!
+    </p>
+  </section>
+
+  <section>
+    <h2>Цены и услуги</h2>
+    <ul>
+      <li><strong>Дети (5–12 лет)</strong> — 1000₽/урок (30 мин) — играем, поём, учимся с мультиками</li>
+      <li><strong>Подростки и школьники</strong> — 1500₽/урок (45 мин) — подготовка к школе, ОГЭ/ЕГЭ</li>
+      <li><strong>Взрослые (разговорный, деловой, экзамены)</strong> — 2000₽/урок (60 мин)</li>
+      <li><strong>Интенсив (подготовка к Goethe, TestDaF, DSH)</strong> — 2500₽/урок</li>
+      <li><strong>Скидка 10%</strong> при оплате пакета из 10 уроков</li>
+    </ul>
+    <div class="price">🔥 Первый урок — БЕСПЛАТНО! (только до конца недели)</div>
+    <a href="mailto:elenasokolova@yandex.ru" class="contact-btn">Записаться на пробный урок</a>
+  </section>
+
+  <section>
+    <h2>Что говорят мои ученики</h2>
+    <p>«Елена — волшебница! Мой сын начал говорить по-немецки за 3 месяца, а раньше отказывался даже открывать учебник» — Анна, мама 7-летнего ученика</p>
+    <p>«Подготовила меня к TestDaF за 4 месяца. Сдала на B2+! Теперь живу в Берлине» — Дмитрий, 28 лет</p>
+  </section>
+
+  <footer>
+    📧 elenasokolova@yandex.ru | 📱 +7 (999) 123-45-67 | Москва / Онлайн / Выезд
+  </footer>
+</div>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  let time = 0;
+  function animate() {
+    time += 0.01;
+    const width = canvas.width;
+    const height = canvas.height;
+
+    const gradient = ctx.createLinearGradient(0, 0, width, height);
+    gradient.addColorStop(0, `hsl(${(time * 30) % 360}, 100%, 60%)`);
+    gradient.addColorStop(0.5, `hsl(${(time * 50 + 120) % 360}, 100%, 55%)`);
+    gradient.addColorStop(1, `hsl(${(time * 70 + 240) % 360}, 100%, 65%)`);
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.beginPath();
+    ctx.moveTo(0, height / 2);
+    for (let x = 0; x <= width; x += 5) {
+      const y = height / 2 + Math.sin(x * 0.02 + time) * 40;
+      ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+</body>
+</html>
